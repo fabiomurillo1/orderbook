@@ -9,10 +9,10 @@ namespace ob {
     using OrderId = std::uint32_t;    
 
     struct Order{
-        Price price = {};
+        Side side = {};
+        Price price = {}; //tick size = $0.01
         Qty qty = {};
         OrderId id = {};
-        Side side = {};
     };
 
     static_assert(sizeof(Order) == 16);
