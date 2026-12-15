@@ -15,5 +15,5 @@ namespace ob {
         OrderId id = {};
     };
 
-    static_assert(sizeof(Order) == 16);
+    static_assert(sizeof(Order) == 16, "Order layout changed, expected 16 bytes");
 }
