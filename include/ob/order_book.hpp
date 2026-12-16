@@ -1,5 +1,5 @@
-#include <ob/types.hpp>
 #pragma once
+#include <ob/types.hpp>
 #include <map>
 #include <list>
 #include <unordered_map>
@@ -17,12 +17,20 @@ namespace ob{
 
     class OrderBook{
         public:
-            std::vector<Trade> add_order();
-            bool cancel_order();
+            std::vector<Trade> add_order(Order order);
+            bool cancel_order(OrderId id);
             std::optional<Price> best_bid() const;
             std::optional<Price> best_ask() const;
         private:
-            std::map<Price, std::List<Order>, std::greater<Price>> bids_;
-            std::map<Price, std::List<Order>> asks_;
+            std::map<Price, std::list<Order>, std::greater<Price>> bids_;
+            std::map<Price, std::list<Order>> asks_;
+
+            struct Locator{
+                Side side;
+                Price price;
+                std::list<Order>::iterator pos;
+            };
+
+            std::unordered_map<OrderId, Locator> index_;
     };
 }
