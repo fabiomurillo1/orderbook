@@ -9,8 +9,8 @@
 
 namespace ob{
     struct Trade{
-        OrderId restingid = {};
-        OrderId incomingid = {};
+        OrderId resting_id = {};
+        OrderId incoming_id = {};
         Qty quantity = {};
         Price price = {};
     };
@@ -22,7 +22,7 @@ namespace ob{
             std::optional<Price> best_bid() const;
             std::optional<Price> best_ask() const;
         private:
-            std::greater<Price> bid;
-            std::greater<Price> ask;
+            std::map<Price, std::List<Order>, std::greater<Price>> bids_;
+            std::map<Price, std::List<Order>> asks_;
     };
 }
