@@ -1,17 +1,16 @@
 #include <ob/types.hpp>
 #pragma once
 #include <map>
+#include <list>
 #include <unordered_map>
 #include <functional>
 #include <vector>
 #include <optional>
 
 namespace ob{
-    using RestingOrderId = std::uint32_t;
-    using IncomingOrderId = std::uint32_t;
     struct Trade{
-        RestingOrderId restingid = {};
-        IncomingOrderId incomingid = {};
+        OrderId restingid = {};
+        OrderId incomingid = {};
         Qty quantity = {};
         Price price = {};
     };
@@ -20,8 +19,8 @@ namespace ob{
         public:
             std::vector<Trade> add_order();
             bool cancel_order();
-            std::optional<Price> best_bid();
-            std::optional<Price> best_ask();
+            std::optional<Price> best_bid() const;
+            std::optional<Price> best_ask() const;
         private:
             std::greater<Price> bid;
             std::greater<Price> ask;
