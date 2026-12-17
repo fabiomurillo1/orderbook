@@ -1,5 +1,5 @@
 #pragma once
-#include <ob/types.hpp>
+#include "ob/types.hpp"
 #include <map>
 #include <list>
 #include <unordered_map>
@@ -17,7 +17,7 @@ namespace ob{
 
     class OrderBook{
         public:
-            std::vector<Trade> add_order(Order order);
+            std::vector<Trade> add_order(Order order); //match first, rest if there is spare qty, return matched trades.
             bool cancel_order(OrderId id);
             std::optional<Price> best_bid() const;
             std::optional<Price> best_ask() const;
