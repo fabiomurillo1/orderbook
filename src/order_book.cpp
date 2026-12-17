@@ -10,7 +10,7 @@ namespace ob {
 
     std::optional<Price> OrderBook::best_ask() const {
         if (asks_.empty()){
-            return std:::nullopt;
+            return std::nullopt;
         }
         return asks_.begin()->first;
     }
