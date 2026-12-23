@@ -15,4 +15,21 @@ namespace ob {
         return asks_.begin()->first;
     }
 
+    std::vector<Trade> OrderBook::add_order(Order order){
+        if(order.side == Side::Buy){
+            for(auto& s : bids_){
+                if(order.price == s.first){
+                    s.second.push_back(order);
+                }
+            }
+        }else{
+            for(auto& s : asks_){
+                if(order.price == s.first){
+                    s.second.push_back(order);
+                }
+            }
+        }
+        return {};
+    }
+
 }
