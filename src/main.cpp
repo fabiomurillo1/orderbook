@@ -5,6 +5,7 @@
 int main(){
     std::cout << sizeof(ob::Order) << " \n";
     std::cout << alignof(ob::Order) << " \n";
+    
     ob::OrderBook book;
 
     ob::Order order1{.side = ob::Side::Buy, .price = 99, .qty = 10, .id = 1};
@@ -34,5 +35,11 @@ int main(){
         std::cout << "none \n";
     }
 
-
+    bool cancel = book.cancel_order(1);
+    if(cancel){
+        std::cout << "Ahi hay algo" << '\n';
+    } else {
+        std::cout << "Ahi no hay algo" << '\n';
+    }
+    
 }

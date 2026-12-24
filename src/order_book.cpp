@@ -15,19 +15,44 @@ namespace ob {
         return asks_.begin()->first;
     }
 
-        std::vector<Trade> OrderBook::add_order(Order order){
-            if(order.side == Side::Buy){
-                auto& bid_lvl = bids_[order.price];
-                bid_lvl.push_back(order);
-                auto it = std::prev(bid_lvl.end());
-                index_[order.id] = Locator{order.side, order.price, it};
-            }else{
-                auto& ask_lvl = asks_[order.price];
-                ask_lvl.push_back(order);
-                auto it = std::prev(ask_lvl.end());
-                index_[order.id] = Locator{order.side, order.price, it};
-            }
-            return {};
+    std::vector<Trade> OrderBook::add_order(Order order){
+        if(order.side == Side::Buy){
+            auto& bid_lvl = bids_[order.price];
+            bid_lvl.push_back(order);
+            auto it = std::prev(bid_lvl.end());
+            index_[order.id] = Locator{order.side, order.price, it};
+        }else{
+            auto& ask_lvl = asks_[order.price];
+            ask_lvl.push_back(order);
+            auto it = std::prev(ask_lvl.end());
+            index_[order.id] = Locator{order.side, order.price, it};
         }
+        return {};
+    }
+
+    bool OrderBook::cancel_order(OrderId id){
+        auto it = index_.find(id);
+        if (it == index_.end()) {
+            return false;          
+        }else{
+            if(it->second.side == Side::Buy){
+                auto& bid_lvl = bids_.at(it->second.price);
+                bid_lvl.erase(it->second.pos);
+                if(it->second.pos == bids_.end()){
+                    bids_.erase(it->second.price);
+                }
+                index_.erase(it);
+            }else{
+                auto& ask_lvl = asks_.at(it->second.price);
+                ask_lvl.erase(it->second.pos);
+                if(it->second.pos == asks.end()){
+                    asks_.erase(it->second.price);
+                }
+                index_.erase(it);
+            }
+            return true;
+        }
+    }
+
 
 }
