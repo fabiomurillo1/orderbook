@@ -38,14 +38,14 @@ namespace ob {
             if(it->second.side == Side::Buy){
                 auto& bid_lvl = bids_.at(it->second.price);
                 bid_lvl.erase(it->second.pos);
-                if(it->second.pos == bids_.end()){
+                if(bid_lvl.empty()){
                     bids_.erase(it->second.price);
                 }
                 index_.erase(it);
             }else{
                 auto& ask_lvl = asks_.at(it->second.price);
                 ask_lvl.erase(it->second.pos);
-                if(it->second.pos == asks.end()){
+                if(asks_.find(it->second.price) == asks_.end()){
                     asks_.erase(it->second.price);
                 }
                 index_.erase(it);
