@@ -16,6 +16,9 @@ namespace ob {
     }
 
     std::vector<Trade> OrderBook::add_order(Order order){
+
+        std::vector<Trade> trades;
+
         if(order.side == Side::Buy){
             auto& bid_lvl = bids_[order.price];
             bid_lvl.push_back(order);
@@ -27,7 +30,7 @@ namespace ob {
             auto it = std::prev(ask_lvl.end());
             index_[order.id] = Locator{order.side, order.price, it};
         }
-        return {};
+        return trades;
     }
 
     bool OrderBook::cancel_order(OrderId id){
