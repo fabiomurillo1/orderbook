@@ -20,15 +20,25 @@ namespace ob {
         std::vector<Trade> trades;
 
         if(order.side == Side::Buy){
-            auto& bid_lvl = bids_[order.price];
-            bid_lvl.push_back(order);
-            auto it = std::prev(bid_lvl.end());
-            index_[order.id] = Locator{order.side, order.price, it};
+            while(order.qty > 0 && !asks_.empty() && order.price >= book.best_ask()){
+                //##########
+            }
+            if(order.qty > 0){
+                auto& bid_lvl = bids_[order.price];
+                bid_lvl.push_back(order);
+                auto it = std::prev(bid_lvl.end());
+                index_[order.id] = Locator{order.side, order.price, it};
+            }
         }else{
-            auto& ask_lvl = asks_[order.price];
-            ask_lvl.push_back(order);
-            auto it = std::prev(ask_lvl.end());
-            index_[order.id] = Locator{order.side, order.price, it};
+            while(order.qty > 0 && !bids_.empty() && order.price >= book.best_bid()){
+                //###########
+            }
+            if(order.qty > 0){
+                auto& ask_lvl = asks_[order.price];
+                ask_lvl.push_back(order);
+                auto it = std::prev(ask_lvl.end());
+                index_[order.id] = Locator{order.side, order.price, it};
+            }
         }
         return trades;
     }
