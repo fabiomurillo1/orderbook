@@ -1,6 +1,7 @@
 #include "ob/order_book.hpp"
 #include <iterator>
 #include <algorithm>
+
 namespace ob {
     std::optional<Price> OrderBook::best_bid() const {
         if (bids_.empty()){
@@ -26,7 +27,7 @@ namespace ob {
                 auto& price_lvl = reference->first;
                 auto& level_ref = reference->second;
                 auto& resting = level_ref.front();
-                auto fill = min(order.qty, resting.qty);
+                auto fill = std::min(order.qty, resting.qty);
 
                 Trade trade{resting.id, order.id, fill, resting.price};
                 trades.push_back(trade);
