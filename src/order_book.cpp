@@ -24,7 +24,6 @@ namespace ob {
         if(order.side == Side::Buy){
             while(order.qty > 0 && !asks_.empty() && order.price >= asks_.begin()->first){
                 auto reference = asks_.begin();
-                auto& price_lvl = reference->first;
                 auto& level_ref = reference->second;
                 auto& resting = level_ref.front();
                 auto fill = std::min(order.qty, resting.qty);
@@ -70,15 +69,15 @@ namespace ob {
                     }
                     index_.erase(it);
                 }
-                if(order.qty > 0){
-                    auto& ask_lvl = asks_[order.price];
-                    ask_lvl.push_back(order);
-                    auto it = std::prev(ask_lvl.end());
-                    index_[order.id] = Locator{order.side, order.price, it};
-                }
             }
-            return trades;
+            if(order.qty > 0){
+                auto& ask_lvl = asks_[order.price];
+                ask_lvl.push_back(order);
+                auto it = std::prev(ask_lvl.end());
+                index_[order.id] = Locator{order.side, order.price, it};
+            }
         }
+        return trades;
     }
     bool OrderBook::cancel_order(OrderId id){
         auto it = index_.find(id);
