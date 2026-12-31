@@ -9,10 +9,20 @@ if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Release)
 endif()
 
-add_executable(ob_app src/main.cpp src/order_book.cpp)
 
-target_include_directories(ob_app PRIVATE include)
+add_library(ob_lib STATIC src/order_book.cpp)
+target_include_directories(ob_lib PUBLIC include)
+
+add_executable(ob_app src/main.cpp)
+target_link_libraries(ob_app PRIVATE ob_lib)
+
+enable_testing()
+add_executable(ob_tests tests/test_order_book.cpp)
+target_link_libraries(ob_tests PRIVATE ob_lib)
+add_test(NAME ob_tests COMMAND ob_tests)
 
 if(MSVC)
-    target_compile_options(ob_app PRIVATE /W4)
+    foreach(t ob_lib ob_app ob_tests)
+        target_compile_options(${t} PRIVATE /W4)
+    endforeach()
 endif()
